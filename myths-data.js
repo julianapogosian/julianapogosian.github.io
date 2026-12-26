@@ -1,11 +1,11 @@
 window.MYTHS_UI = {
   originalPhotographPending: "Original artwork photograph to be added",
   followProject: "Follow the project",
-  storyHeading: "Story, symbolism & process.",
+  storyHeading: "Story, imagination & process.",
   storyIntro: "Each artwork can grow into its own complete presentation as the story and painting develop.",
   sections: [
     ["01 · Narrative", "Original Stories", "Every painting begins with a story of my own creation, complete with its characters and events."],
-    ["02 · Meaning", "Symbols and Meaning", "Symbols, details and visual elements that reveal the deeper meaning behind each story."],
+    ["02 · Meaning", "Details and Meaning", "Details, imagery and visual storytelling reveal the ideas and emotions behind each original story."],
     ["03 · In the studio", "From Story to Canvas", "From the first sketches and canvas preparation to colour, texture and the final brushstrokes."],
     ["04 · Moving image", "Stories in Motion", "Original videos where I narrate the stories behind my paintings and share the process of bringing them to life."]
   ],

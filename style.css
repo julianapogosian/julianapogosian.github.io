@@ -237,3 +237,13 @@ body::after{content:none}
 .cookie-preferences-trigger:hover{border-color:rgba(173,146,95,.55);background:rgba(173,146,95,.16);color:#eee9df}
 @media(max-width:620px){.cookie-consent{right:12px;bottom:12px;left:12px;display:block;width:calc(100% - 24px);padding:14px}.cookie-consent__actions{margin-top:13px}.cookie-consent__button{flex:1}.cookie-preferences-trigger{right:10px;bottom:10px}}
 @media(prefers-reduced-motion:reduce){.cookie-consent__button,.cookie-preferences-trigger{transition:none}}
+
+
+/* Compact home footer contact details and copyable contact email. */
+.home-footer__meta{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.home-footer__meta a{color:var(--muted);font-size:10px;letter-spacing:.035em;text-decoration:none}
+.home-footer__email{overflow-wrap:anywhere}
+.contact-page .contact-email-address{margin:16px 0 0;font-size:12px;letter-spacing:.035em}
+.contact-email-address a{color:var(--muted);text-decoration:underline;text-decoration-color:rgba(173,146,95,.45);text-underline-offset:4px;overflow-wrap:anywhere}
+.contact-email-address a:hover,.contact-email-address a:focus-visible{color:var(--gold)}
+@media(max-width:760px){.home-footer__meta{justify-content:flex-start;gap:10px}.home-footer__email{font-size:9px}}
