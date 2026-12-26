@@ -247,3 +247,12 @@ body::after{content:none}
 .contact-email-address a{color:var(--muted);text-decoration:underline;text-decoration-color:rgba(173,146,95,.45);text-underline-offset:4px;overflow-wrap:anywhere}
 .contact-email-address a:hover,.contact-email-address a:focus-visible{color:var(--gold)}
 @media(max-width:760px){.home-footer__meta{justify-content:flex-start;gap:10px}.home-footer__email{font-size:9px}}
+
+
+/* HOME film ratio and spacing refinement. */
+.home-hero{padding-bottom:clamp(24px,4vw,48px)}
+.film-section{padding-bottom:clamp(24px,3vw,40px)}
+.film-frame{aspect-ratio:96/49}
+.studio-film-player{aspect-ratio:96/49;object-fit:contain}
+.projects-section{padding-top:clamp(36px,4vw,56px)}
+@media(max-width:520px){.home-hero{padding-bottom:24px}.film-section{padding-bottom:24px}.projects-section{padding-top:36px}}
