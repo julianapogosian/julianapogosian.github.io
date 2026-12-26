@@ -1,4 +1,117 @@
 (() => {
+  const googleMeasurementId = "G-FYTH59TFHF";
+  const analyticsConsentKey = "jp-analytics-consent-v1";
+
+  // Set Google Consent Mode defaults before any Google tag can be loaded.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag("consent", "default", {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied"
+  });
+
+  const consentLanguage = document.documentElement.lang.toLowerCase().startsWith("ru") ? "ru" : "en";
+  const consentCopy = consentLanguage === "ru"
+    ? {
+        message: "На сайте используется Google Analytics, чтобы понимать, как им пользуются посетители. Аналитика отключена, пока вы не дадите согласие.",
+        accept: "Принять",
+        reject: "Отклонить",
+        settings: "Настройки cookies",
+        label: "Настройки аналитических cookies"
+      }
+    : {
+        message: "This site uses Google Analytics to understand how visitors use it. Analytics stays off unless you accept.",
+        accept: "Accept",
+        reject: "Reject",
+        settings: "Cookie settings",
+        label: "Analytics cookie settings"
+      };
+
+  const consentBanner = document.createElement("section");
+  consentBanner.className = "cookie-consent";
+  consentBanner.id = "cookie-consent-banner";
+  consentBanner.setAttribute("role", "dialog");
+  consentBanner.setAttribute("aria-labelledby", "cookie-consent-message");
+  consentBanner.setAttribute("aria-label", consentCopy.label);
+  consentBanner.tabIndex = -1;
+  consentBanner.hidden = true;
+  consentBanner.innerHTML = `
+    <p class="cookie-consent__message" id="cookie-consent-message">${consentCopy.message}</p>
+    <div class="cookie-consent__actions">
+      <button class="cookie-consent__button cookie-consent__button--accept" type="button" data-cookie-choice="accepted">${consentCopy.accept}</button>
+      <button class="cookie-consent__button" type="button" data-cookie-choice="rejected">${consentCopy.reject}</button>
+    </div>`;
+
+  const consentSettings = document.createElement("button");
+  consentSettings.className = "cookie-preferences-trigger";
+  consentSettings.type = "button";
+  consentSettings.textContent = consentCopy.settings;
+  consentSettings.setAttribute("aria-controls", consentBanner.id);
+  consentSettings.setAttribute("aria-label", consentCopy.label);
+  consentSettings.hidden = true;
+  document.body.append(consentBanner, consentSettings);
+
+  const loadGoogleTag = () => {
+    if (document.getElementById("jp-google-tag-script")) return;
+    window.gtag("js", new Date());
+    window.gtag("config", googleMeasurementId);
+    const tagScript = document.createElement("script");
+    tagScript.id = "jp-google-tag-script";
+    tagScript.async = true;
+    tagScript.src = `https://www.googletagmanager.com/gtag/js?id=${googleMeasurementId}`;
+    document.head.appendChild(tagScript);
+  };
+
+  const updateGoogleConsent = (choice) => {
+    const granted = choice === "accepted";
+    window.gtag("consent", "update", {
+      analytics_storage: granted ? "granted" : "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+    if (granted) loadGoogleTag();
+  };
+
+  let savedConsent = null;
+  try {
+    savedConsent = window.localStorage.getItem(analyticsConsentKey);
+  } catch (_) {
+    // Keep analytics disabled and show the choice if storage is unavailable.
+  }
+
+  if (savedConsent === "accepted" || savedConsent === "rejected") {
+    updateGoogleConsent(savedConsent);
+    consentSettings.hidden = false;
+  } else {
+    consentBanner.hidden = false;
+  }
+
+  consentBanner.addEventListener("click", (event) => {
+    const choiceButton = event.target.closest("[data-cookie-choice]");
+    if (!choiceButton) return;
+    const choice = choiceButton.dataset.cookieChoice;
+    const wasAccepted = savedConsent === "accepted";
+    savedConsent = choice;
+    try {
+      window.localStorage.setItem(analyticsConsentKey, choice);
+    } catch (_) {
+      // The current page choice still applies for this visit.
+    }
+    updateGoogleConsent(choice);
+    consentBanner.hidden = true;
+    consentSettings.hidden = false;
+    if (wasAccepted && choice === "rejected") window.location.reload();
+  });
+
+  consentSettings.addEventListener("click", () => {
+    consentBanner.hidden = false;
+    consentSettings.hidden = true;
+    consentBanner.focus();
+  });
+
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".site-nav");
 
