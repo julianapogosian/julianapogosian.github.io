@@ -250,9 +250,9 @@ body::after{content:none}
 
 
 /* HOME film ratio and spacing refinement. */
-.home-hero{padding-bottom:clamp(44px,5vw,64px)}
+.home-hero{padding-bottom:100px}
 .film-section{padding-bottom:clamp(24px,3vw,40px)}
 .film-frame{display:block;aspect-ratio:96/49;overflow:visible;border:0;background:none}
 .studio-film-player{display:block;width:100%;height:auto;aspect-ratio:96/49;object-fit:contain;background:none}
 .projects-section{padding-top:clamp(36px,4vw,56px)}
-@media(max-width:520px){.home-hero{padding-bottom:38px}.film-section{padding-bottom:24px}.projects-section{padding-top:36px}}
+@media(max-width:520px){.home-hero{padding-bottom:65px}.film-section{padding-bottom:24px}.projects-section{padding-top:36px}}
